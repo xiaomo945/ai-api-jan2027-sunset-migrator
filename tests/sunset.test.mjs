@@ -8,8 +8,11 @@ const require = createRequire(import.meta.url);
 const rules = require('../src/sunsetRules.js');
 const ROOT = path.resolve(import.meta.dirname, '..');
 
-test('catches gpt-4o, gpt-4o-mini, gpt-4.1 retirements and Claude Opus 4.5 adaptive 400', () => {
+test('catches tts-1 (Jan 6), Bedrock Opus 4.1 (Jan 8), gpt-4o/4.1 (Jan 14) and Claude Opus 4.5 adaptive 400', () => {
   const src = [
+    'const tts = "tts-1-hd";',
+    'const ttsMini = "gpt-4o-mini-tts-2025-12-15";',
+    'const bed = "anthropic.claude-opus-4-1-20250805-v1:0";',
     'const m1 = "gpt-4o-2024-11-20";',
     'const m2 = "gpt-4o-mini";',
     'const m3 = "gpt-4.1-mini";',
@@ -17,7 +20,7 @@ test('catches gpt-4o, gpt-4o-mini, gpt-4.1 retirements and Claude Opus 4.5 adapt
     'const thinking = { type: "adaptive" };'
   ].join('\n');
   const ids = rules.scanSourceText(src, 'app.js').map((f) => f.ruleId);
-  for (const id of ['OAI-2027-001', 'OAI-2027-002', 'OAI-2027-003', 'ANT-2027-001']) {
+  for (const id of ['OAI-2027-004', 'BED-2027-001', 'OAI-2027-001', 'OAI-2027-002', 'OAI-2027-003', 'ANT-2027-001']) {
     assert.ok(ids.includes(id), `Expected ${id} in ${ids.join(',')}`);
   }
 });

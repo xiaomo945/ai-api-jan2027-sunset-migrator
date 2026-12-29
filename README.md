@@ -1,6 +1,8 @@
-# AI API Jan 2027 Sunset Migrator (GPT-4o & Claude Thinking)
+# AI API Jan 2027 Sunset Migrator (TTS, Bedrock, GPT-4o & Claude)
 
-Catch breaking **January 14, 2027 OpenAI API retirements** (`gpt-4o`, `gpt-4o-mini`, `gpt-4.1`, `gpt-4.1-mini` -> `gpt-6-luna`) and **Anthropic Claude Opus 4.5 adaptive-thinking HTTP 400 mismatches** locally before production breaks.
+![AI API Jan 2027 Sunset Migrator](media/banner.png)
+
+Catch breaking **January 2027 LLM API retirements** locally before production breaks: **OpenAI `tts-1` / `tts-1-hd` / `gpt-4o-mini-tts` (Jan 6)**, **AWS Bedrock Claude Opus 4.1 (Jan 8)**, **OpenAI `gpt-4o` / `gpt-4.1` (Jan 14)**, and **Anthropic Claude Opus 4.5 adaptive-thinking HTTP 400 mismatches**.
 
 ## 1-Line GitHub Action / CI Gate (Copy-Paste)
 ```yaml
@@ -9,6 +11,8 @@ Catch breaking **January 14, 2027 OpenAI API retirements** (`gpt-4o`, `gpt-4o-mi
 Fails CI with exit code `1` whenever critical retiring model snapshots or incompatible thinking parameters are found.
 
 ## Free Local Checks ($0, Zero Upload)
+- `OAI-2027-004` (**Jan 6, 2027**): flags `tts-1`, `tts-1-hd`, and `gpt-4o-mini-tts` (including dated snapshots) requiring migration to `gpt-realtime-2.1-mini` via the Realtime API.
+- `BED-2027-001` (**Jan 8, 2027**): flags AWS Bedrock `anthropic.claude-opus-4-1-*` EOL (`ResourceNotFoundException`).
 - `OAI-2027-001` / `OAI-2027-002`: flags `gpt-4o` / `gpt-4o-2024-08-06` / `gpt-4o-2024-11-20` / `gpt-4o-mini` scheduled for **Jan 14, 2027** retirement.
 - `OAI-2027-003`: flags `gpt-4.1` / `gpt-4.1-mini` snapshots retiring **Jan 14, 2027**.
 - `ANT-2027-001`: catches `thinking: { type: "adaptive" }` paired with Claude Opus 4.5 (returns HTTP 400; requires `enabled` + `budget_tokens`).

@@ -1,8 +1,8 @@
 {
   "name": "ai-api-jan2027-sunset-migrator",
   "displayName": "AI API Jan 2027 Sunset Migrator (GPT-4o & Claude Thinking)",
-  "description": "Free local scanner for OpenAI gpt-4o/gpt-4.1 Jan 14, 2027 API retirements and Anthropic Claude Opus 4.5 adaptive-thinking 400 mismatches, with CI Gate & SARIF export.",
-  "version": "1.0.0",
+  "description": "Free local scanner for Jan 2027 LLM API retirements: OpenAI tts-1 (Jan 6), Bedrock Claude Opus 4.1 (Jan 8), gpt-4o/4.1 (Jan 14) & Claude adaptive-thinking 400s.",
+  "version": "1.0.1",
   "publisher": "flyinghippo",
   "license": "MIT",
   "repository": {
@@ -13,7 +13,7 @@
   "icon": "media/icon.png",
   "engines": { "vscode": "^1.85.0" },
   "categories": ["Linters", "Other"],
-  "keywords": ["gpt-4o deprecation", "january 14 2027", "openai sunset", "gpt-6-luna", "claude opus 4.5", "adaptive thinking", "ai migration", "ci gate"],
+  "keywords": ["gpt-4o deprecation", "tts-1 deprecation", "bedrock opus 4.1", "january 2027 sunset", "openai sunset", "gpt-6-luna", "claude opus 4.5", "adaptive thinking", "ai migration", "ci gate"],
   "activationEvents": [
     "onCommand:aiApiSunset.scanWorkspace",
     "onCommand:aiApiSunset.openUpgradeGate",

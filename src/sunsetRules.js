@@ -2,12 +2,16 @@
 
 /**
  * Deterministic local scanner for January 2027 LLM API breaking changes:
+ * - OpenAI TTS models (tts-1, tts-1-hd, gpt-4o-mini-tts) retiring Jan 6, 2027 (migrate to gpt-realtime-2.1-mini via Realtime API).
+ * - AWS Bedrock Claude Opus 4.1 (anthropic.claude-opus-4-1-20250805-v1:0) EOL Jan 8, 2027 (ResourceNotFoundException).
  * - OpenAI GPT-4o / GPT-4.1 snapshots scheduled for retirement on Jan 14, 2027 (replacement: gpt-6-luna).
  * - Anthropic Claude Opus 4.5 vs adaptive thinking parameter mismatch (HTTP 400).
  * Technical code-pattern preflight only; verify model slugs against your provider account docs.
  */
 
 const OPENAI_SUNSET_PATTERNS = [
+  { id: 'OAI-2027-004', regex: /['"`](tts-1(?:-hd)?(?:-\d{4}-\d{2}-\d{2})?|gpt-4o-mini-tts(?:-\d{4}-\d{2}-\d{2})?)['"`]/g, severity: 'CRITICAL', replacement: 'gpt-realtime-2.1-mini (Realtime API)', deadline: '2027-01-06', message: 'OpenAI tts-1 / tts-1-hd / gpt-4o-mini-tts retire Jan 6, 2027. Migrate to gpt-realtime-2.1-mini via the Realtime API (endpoint shift from /v1/audio/speech).' },
+  { id: 'BED-2027-001', regex: /['"`]((?:us\.|eu\.|apac\.)?anthropic\.claude-opus-4-1(?:-\d{8}-v\d+:\d+)?)['"`]/g, severity: 'CRITICAL', replacement: 'newer Claude Sonnet/Opus on Bedrock', deadline: '2027-01-08', message: 'AWS Bedrock Claude Opus 4.1 reaches EOL Jan 8, 2027 and returns ResourceNotFoundException. Verify replacement model ID in your Bedrock console.' },
   { id: 'OAI-2027-001', regex: /['"`](gpt-4o(?:-2024-08-06|-2024-11-20)?)['"`]/g, severity: 'CRITICAL', replacement: 'gpt-6-luna', deadline: '2027-01-14', message: 'OpenAI GPT-4o snapshot retires Jan 14, 2027. Migrate to gpt-6-luna (verify pricing/behavior in staging).' },
   { id: 'OAI-2027-002', regex: /['"`](gpt-4o-mini(?:-2024-07-18)?)['"`]/g, severity: 'CRITICAL', replacement: 'gpt-6-luna', deadline: '2027-01-14', message: 'OpenAI GPT-4o mini retires Jan 14, 2027. Migrate to gpt-6-luna (verify token budget in staging).' },
   { id: 'OAI-2027-003', regex: /['"`](gpt-4\.1(?:-mini)?)['"`]/g, severity: 'HIGH', replacement: 'gpt-6-luna', deadline: '2027-01-14', message: 'OpenAI GPT-4.1 / GPT-4.1 mini snapshot retires Jan 14, 2027. Review migration to gpt-6-luna.' }
@@ -77,7 +81,7 @@ function scanSourceText(text, fileName = 'file.js') {
   return findings;
 }
 
-function toSarif(findings, version = '1.0.0') {
+function toSarif(findings, version = '1.0.1') {
   const lvl = { CRITICAL: 'error', HIGH: 'error', MEDIUM: 'warning', LOW: 'note' };
   return {
     $schema: 'https://json.schemastore.org/sarif-2.1.0.json',
