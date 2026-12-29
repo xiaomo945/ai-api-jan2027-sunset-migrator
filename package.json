@@ -1,0 +1,50 @@
+{
+  "name": "ai-api-jan2027-sunset-migrator",
+  "displayName": "AI API Jan 2027 Sunset Migrator (GPT-4o & Claude Thinking)",
+  "description": "Free local scanner for OpenAI gpt-4o/gpt-4.1 Jan 14, 2027 API retirements and Anthropic Claude Opus 4.5 adaptive-thinking 400 mismatches, with CI Gate & SARIF export.",
+  "version": "1.0.0",
+  "publisher": "flyinghippo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiaomo945/ai-api-jan2027-sunset-migrator.git"
+  },
+  "homepage": "https://secops-api.tryouraitools.com/claim?utm_source=openvsx&utm_medium=ext&utm_campaign=ai_api_jan2027",
+  "icon": "media/icon.png",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Linters", "Other"],
+  "keywords": ["gpt-4o deprecation", "january 14 2027", "openai sunset", "gpt-6-luna", "claude opus 4.5", "adaptive thinking", "ai migration", "ci gate"],
+  "activationEvents": [
+    "onCommand:aiApiSunset.scanWorkspace",
+    "onCommand:aiApiSunset.openUpgradeGate",
+    "onCommand:aiApiSunset.exportSarif",
+    "onCommand:aiApiSunset.copyCiWorkflow",
+    "onCommand:aiApiSunset.copyExpenseNote",
+    "onView:aiApiSunsetView",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:python",
+    "onLanguage:json",
+    "onLanguage:yaml"
+  ],
+  "main": "./src/extension.js",
+  "scripts": {
+    "test": "node --test tests/sunset.test.mjs",
+    "package": "node scripts/build-vsix.mjs"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [{ "id": "ai-api-jan2027-sunset-migrator", "title": "AI API 2027 Sunset", "icon": "media/sidebar-icon.svg" }]
+    },
+    "views": {
+      "ai-api-jan2027-sunset-migrator": [{ "id": "aiApiSunsetView", "name": "Jan 2027 Retirements" }]
+    },
+    "commands": [
+      { "command": "aiApiSunset.scanWorkspace", "title": "AI API Sunset: Scan Workspace Locally (Zero Upload)" },
+      { "command": "aiApiSunset.openUpgradeGate", "title": "AI API Sunset: Preview Fix Patch & Unlock CI Gate ($9 / $49)" },
+      { "command": "aiApiSunset.exportSarif", "title": "AI API Sunset: Export SARIF 2.1.0 & Diff Summary" },
+      { "command": "aiApiSunset.copyCiWorkflow", "title": "AI API Sunset: Copy GitHub Action CI Gate Snippet" },
+      { "command": "aiApiSunset.copyExpenseNote", "title": "AI API Sunset: Copy 60s Manager Expense Note (PDF/VAT Receipt)" }
+    ]
+  }
+}
