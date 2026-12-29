@@ -2,6 +2,9 @@
 
 ![AI API Jan 2027 Sunset Migrator](media/banner.png)
 
+**[Install from Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=flyinghippo.ai-api-jan2027-sunset-migrator)** · Quick Open: `ext install flyinghippo.ai-api-jan2027-sunset-migrator`
+
+
 Catch breaking **January 2027 LLM API retirements** locally before production breaks: **OpenAI `tts-1` / `tts-1-hd` / `gpt-4o-mini-tts` (Jan 6)**, **AWS Bedrock Claude Opus 4.1 (Jan 8)**, **OpenAI `gpt-4o` / `gpt-4.1` (Jan 14)**, and **Anthropic Claude Opus 4.5 adaptive-thinking HTTP 400 mismatches**.
 
 ## 1-Line GitHub Action / CI Gate (Copy-Paste)
