@@ -28,3 +28,7 @@ Fails CI with exit code `1` whenever critical retiring model snapshots or incomp
 - **90-Day Team Pass ($49 one-time, up to 5 devs, 15,000 calls across 5 gateways, zero auto-renew)**: `https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce`
 
 > Verify migrated model slugs, pricing, and output behavior in staging before deploying to production.
+
+## Feedback & Reviews
+
+Found a real issue caught before CI/prod? Please [leave a quick review on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=flyinghippo.ai-api-jan2027-sunset-migrator&ssr=false#review-details) (or open a GitHub issue) so we can prioritize new checks.
